@@ -1,35 +1,59 @@
-# CareBridge Minimal Demo
+# CareBridgeRemote – MedGemma Demo (HAI-DEF)
 
-This repository contains a minimal subset of the CareBridge codebase required to demonstrate the MedGemma-based large language model service used in the CareBridgeRemote project.
+This repository is a minimal, reproducible demo showing how CareBridgeRemote integrates MedGemma (HAI-DEF) to generate structured clinical decision-support outputs from a synthetic intake questionnaire.
 
-## Overview
+Important: This is a demonstration system using synthetic cases only. It is not medical advice and is not intended for clinical use.
 
-The aim of this repository is to provide a lightweight demo that can be run locally without exposing the entire private codebase. It includes only the LLM service wrapper and the synthetic cases used to benchmark the model.
+## What it does
+- Sends 5 synthetic intake cases to a local llama.cpp inference server running MedGemma 1.5 4B IT
+- Receives a structured JSON response including:
+  - risk_level (low / medium / high)
+  - summary
+  - recommendations
+  - warnings
+  - follow_up_questions
+- Parses and validates output with Pydantic
+- Applies simple emergency guardrails to flag high-risk symptoms
 
-## Contents
+## Model and inference
+- Model: medgemma-1.5-4b-it (GGUF)
+- Quantization: Q4_K_M
+- Inference: local llama.cpp server (no cloud model calls)
 
-- `run_demo.py` – Script to run synthetic intake cases against llama.cpp and parse the JSON output.
-- `schema.py` – Pydantic models for intake cases and MedGemma output.
-- `demo_cases.json` – A set of synthetic intake cases for the demo.
-- `requirements.txt` – Python dependencies.
+Model source (GGUF):
+- https://huggingface.co/unsloth/medgemma-1.5-4b-it-GGUF
 
-## Usage
+## Setup
 
-1. Clone this repository.
-2. Install dependencies:
+### 1) Start llama.cpp server
+Example:
+```bash
+llama-server -m /path/to/medgemma-1.5-4b-it-Q4_K_M.gguf \
+  --host 0.0.0.0 --port 8001 \
+  --chat-template chatml \
+  --ctx-size 4096
+```
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+### 2) Install dependencies
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-3. Run the demo:
+### 3) Run the demo
+```bash
+python run_demo.py --server-url http://localhost:8001/completion --cases demo_cases.json
+```
 
-   ```bash
-   python run_demo.py --model-path <path_to_your_quantized_model> --demo-cases demo_cases.json
-   ```
-
-Ensure `llama.cpp` is available and properly configured with the MedGemma model.
+## Repo contents
+- run_demo.py - Runs demo cases against a local llama.cpp server
+- demo_cases.json - Five synthetic intake cases
+- schema.py - Output schema for structured results
+- model_config.md - Model details and quantization
+- requirements.txt - Python dependencies
 
 ## Disclaimer
-
-This repository contains only demonstration materials and does not include any patient data or proprietary business logic from the original CareBridge project.
+- Synthetic cases only
+- Not medical advice
+- Decision-support demo

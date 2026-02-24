@@ -1,0 +1,52 @@
+[
+  {
+    "case_id": "CBR-001",
+    "age": 29,
+    "sex": "female",
+    "symptoms": ["sore throat", "low-grade fever", "fatigue"],
+    "duration": "3 days",
+    "history": "no chronic conditions",
+    "meds": "none",
+    "allergies": "penicillin"
+  },
+  {
+    "case_id": "CBR-002",
+    "age": 63,
+    "sex": "male",
+    "symptoms": ["chest tightness", "shortness of breath on exertion"],
+    "duration": "2 hours",
+    "history": "hypertension, hyperlipidemia",
+    "meds": "lisinopril, atorvastatin",
+    "allergies": "none"
+  },
+  {
+    "case_id": "CBR-003",
+    "age": 41,
+    "sex": "female",
+    "symptoms": ["burning with urination", "urinary frequency"],
+    "duration": "1 day",
+    "history": "recurrent UTIs",
+    "meds": "none",
+    "allergies": "sulfa"
+  },
+  {
+    "case_id": "CBR-004",
+    "age": 22,
+    "sex": "male",
+    "symptoms": ["ankle pain", "swelling after sports"],
+    "duration": "6 hours",
+    "history": "no chronic conditions",
+    "meds": "ibuprofen",
+    "allergies": "none"
+  },
+  {
+    "case_id": "CBR-005",
+    "age": 35,
+    "sex": "female",
+    "symptoms": ["new rash", "itching", "mild lip swelling"],
+    "duration": "4 hours",
+    "history": "seasonal allergies",
+    "meds": "cetirizine",
+    "allergies": "shellfish"
+  }
+]
